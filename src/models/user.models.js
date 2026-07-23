@@ -63,12 +63,12 @@ const userSchema=new Schema({
 timestamps:true,
 },)
 
-userSchema.pre("save",async function(next)
+userSchema.pre("save",async function()
 {
     if(!this.isModified("password"))
-        return next();
+        return ;
 this.password=await bcrypt.hash(this.password,10)
-next();
+// next();
 })
 
 userSchema.methods.isPasswordCorrect=async function(password)
@@ -80,8 +80,8 @@ userSchema.methods.generateAccessToken=function()
 {
 return jwt.sign({
     _id:this._id,
-    email:this._email,
-    username:this._password
+    email:this.email,
+    username:this.username
 },
 process.env.ACCESS_TOKEN_SECRET,
 {

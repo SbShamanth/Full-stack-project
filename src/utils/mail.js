@@ -37,7 +37,7 @@ link:passwordreseturl
 }
 }}
 //above 2 functns is for prepar mail what to send 
-const Sendmail=async (options)=>{
+const sendMail=async (options)=>{
  const mailgenerator=new Mailgen({
     theme:"default",
     product:{
@@ -57,24 +57,36 @@ const transporter=nodemailer.createTransport({
         pass:process.env.MAILSTRAP_SMTP_PASS
     }
 })
-}
 const mail={
     from:"mail.taskmanager@gmail.com",
-    to:options,
+    to:options.email,
     subject:options.subject,
     text:emaiTextual,
     html:emailHtml
 }
-
 try{  
-    await transporter.Sendmail(mail)
+    await transporter.sendMail(mail)
 }
 catch(error){
 console.log("email error",error);
-}
+}}
+// const mail={
+//     from:"mail.taskmanager@gmail.com",
+//     to:options,
+//     subject:options.subject,
+//     text:emaiTextual,
+//     html:emailHtml
+// }
+
+// try{  
+//     await transporter.Sendmail(mail)
+// }
+// catch(error){
+// console.log("email error",error);
+// }
 
 export {
     emailverificationMailgencontent,
     forgotPasswordMailgencontent,
-    Sendmail
+    sendMail
 }
